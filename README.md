@@ -202,4 +202,4 @@ DeBrose does **not** host, upload, or stream any video content. Every watch/down
 
 ---
 
-<p align="center">Made with 🎬 and ☕ — <a href="https://github.com/8hundr3d-ctrl/debrose">github.com/8hundr3d-ctrl/debrose</a></p>
+<p align="center">Dev: 乃.∇. ᡣ𐭩 — <a href="https://github.com/8hundr3d-ctrl/debrose">github.com/8hundr3d-ctrl/debrose</a></p>
