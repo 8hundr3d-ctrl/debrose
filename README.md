@@ -26,9 +26,9 @@
 
 ---
 
-DeBrose is a lightweight entertainment directory. It does not host videos — instead it catalogs movies, TV series, and anime with ratings, reviews, trailers, and curated links to where each title can be watched or downloaded on third-party services.
+DeBrose is a lightweight entertainment directory. It does not host videos,instead it catalogs movies, TV series, and anime with ratings, reviews, trailers, and curated links to where each title can be watched or downloaded on third-party services.
 
-The whole site is static: plain HTML, vanilla JavaScript, and local JSON data. There is no server, no build step, and no framework — which makes it fast to load, cheap to host, and easy to contribute to.
+The whole site is static: plain HTML, vanilla JavaScript, and local JSON data. There is no server, no build step, and no framework, which makes it fast to load, cheap to host, and easy to contribute to.
 
 ## ✨ Features
 
