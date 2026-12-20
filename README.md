@@ -1,48 +1,184 @@
-# DeBrose
+<p align="center">
+  <img src="assets/favicon.ico" alt="DeBrose" width="64" />
+</p>
 
-DeBrose is a static entertainment hub: a curated directory of movies, TV series, and anime with reviews, ratings, trailers, and links to where to watch or download them on third-party services.
+<h1 align="center">🎬 DeBrose</h1>
 
-Built as a lightweight static site — no build step, no server. HTML + vanilla JavaScript + local JSON data.
+<p align="center">
+  <strong>Your one-stop entertainment hub — movies, series &amp; anime, curated and organized.</strong>
+</p>
 
-## Pages
+<p align="center">
+  <a href="#-features">Features</a> •
+  <a href="#-getting-started">Getting Started</a> •
+  <a href="#-deployment">Deployment</a> •
+  <a href="#-content-management">Content Management</a> •
+  <a href="#-comments-backend">Comments</a> •
+  <a href="#-disclaimer">Disclaimer</a>
+</p>
 
-| Page | Purpose |
+<p align="center">
+  <img src="https://img.shields.io/badge/static%20site-no%20build%20step-brightgreen" alt="Static site - no build step">
+  <img src="https://img.shields.io/badge/vanilla-JavaScript-f7df1e" alt="Vanilla JavaScript">
+  <img src="https://img.shields.io/badge/UI-Bootstrap%205-7952b3" alt="Bootstrap 5">
+  <img src="https://img.shields.io/badge/hosted%20on-Netlify-00c7b7" alt="Netlify">
+</p>
+
+---
+
+DeBrose is a lightweight entertainment directory. It does not host videos — instead it catalogs movies, TV series, and anime with ratings, reviews, trailers, and curated links to where each title can be watched or downloaded on third-party services.
+
+The whole site is static: plain HTML, vanilla JavaScript, and local JSON data. There is no server, no build step, and no framework — which makes it fast to load, cheap to host, and easy to contribute to.
+
+## ✨ Features
+
+- 🔍 **Live search** — instant results as you type, plus "smart search" that understands titles, genres, and years
+- 🎯 **Filters** — browse by genre, year, and media type (movies / series / anime) with pagination
+- 📄 **Preview pages** — poster, description, rating, review, tags, trailer, and watch/download links for every title
+- 💬 **Comments** — per-title comment threads powered by Supabase
+- ⭐ **Watchlist** — save favorites in your browser (localStorage, no account needed)
+- 📱 **Mobile-first** — responsive layout built on Bootstrap 5
+- 🔒 **Security headers** — CSP and other hardening via `netlify.toml`
+
+## 🧰 Tech Stack
+
+| Layer | Technology |
 | --- | --- |
-| `index.html` | Home: search, trending, latest uploads, reviews |
-| `movies.html` / `series.html` / `anime.html` | Browsable catalogs with genre/year filters and pagination |
-| `preview.html` | Detail view: info, review, trailer, watch/download links, comments |
-| `watchlist.html` | Personal watchlist (saved in the browser via localStorage) |
-| `terms.html`, `contactUs.html`, `donations.html` | Legal / DMCA contact / support |
-| `maintenance.html`, `400/403/404/500.html` | Status pages |
+| Pages | HTML5 |
+| Logic | Vanilla JavaScript (ES modules) |
+| Data | Local JSON files (`assets/*.json`) |
+| Styling | [Bootstrap 5](https://getbootstrap.com/) + custom CSS + [Font Awesome](https://fontawesome.com/) |
+| Comments | [Supabase](https://supabase.com/) (Postgres-backed) |
+| Hosting | [Netlify](https://www.netlify.com/) (static, no build) |
+| Poster metadata | [TMDB](https://www.themoviedb.org/) |
 
-## Content data
-
-All catalog data lives in `assets/movies.json`, `assets/series.json`, and `assets/anime.json`. Each entry has a title, year, genre, rating, description, review, trailer, poster, and watch/download links.
-
-## Comments
-
-Comments are stored in Supabase. The browser talks to it directly with the public (anon) key. Make sure Row Level Security policies on the `comments` table allow anonymous insert + select but nothing else, and add server-side rate limiting if comment spam becomes a problem.
-
-## Run locally
-
-Any static file server works, e.g.:
+## 📁 Project Structure
 
 ```
+debrose/
+├── index.html              # Home — search, trending, latest uploads, reviews
+├── movies.html             # Movie catalog (filters + pagination)
+├── series.html             # Series catalog
+├── anime.html              # Anime catalog
+├── preview.html            # Title detail page — info, review, links, comments
+├── watchlist.html          # Personal watchlist (localStorage)
+├── contactUs.html          # Contact form / DMCA requests (Formspree)
+├── donations.html          # Support page
+├── terms.html              # Terms & conditions
+├── maintenance.html        # Maintenance-mode page
+├── 400/403/404/500.html    # HTTP error pages (404.html is used by Netlify)
+├── netlify.toml            # Netlify config — security headers
+└── assets/
+    ├── movies.json         # Movie catalog data
+    ├── series.json         # Series catalog data
+    ├── anime.json          # Anime catalog data
+    ├── js/                 # Page scripts (index, movie, series, anime, preview)
+    ├── style.css           # Custom styles
+    ├── svg/                # Streaming-platform logos
+    └── fonts/              # Local webfonts (BTTelecom, Dragon)
+```
+
+> **Note:** the `ADMIN/` folder (analytics dashboard) is intentionally **not** in this repository. It contains credentials and is kept private.
+
+## 🚀 Getting Started
+
+No dependencies to install. Just serve the folder:
+
+```bash
+# Option 1: npx (Node)
 npx serve .
+
+# Option 2: Python
+python -m http.server 8000
+
+# Option 3: just open index.html in a browser
 ```
 
-or just open `index.html`. (Note: the comments feature needs a network connection to Supabase.)
+Open `http://localhost:3000` (or `:8000`). The comments feature needs internet access to reach Supabase; everything else works offline.
 
-## Deploy to Netlify
+## ☁️ Deployment
 
-Drag-and-drop the folder into Netlify, or connect the GitHub repo. `netlify.toml` adds security headers; `404.html` is used automatically. No build command is needed.
+The site deploys to Netlify as-is — no build command, no CI required.
 
-## Credits
+**Option A — Drag & drop**
 
-- Styling: [Bootstrap 5](https://getbootstrap.com/), [Font Awesome](https://fontawesome.com/)
-- Poster data attribution: [TMDB](https://www.themoviedb.org/)
-- Comments backend: [Supabase](https://supabase.com/)
+1. Go to [app.netlify.com/drop](https://app.netlify.com/drop)
+2. Drag the project folder in. Done.
 
-## Legal
+**Option B — Git integration**
 
-DeBrose does not host any video content. All watch/download links point to third-party websites that DeBrose does not control. If you believe content listed here infringes your rights, use the Contact Us / DMCA page.
+1. Connect this GitHub repository in the Netlify dashboard
+2. Publish directory: root — Build command: *(none)*
+
+`netlify.toml` already sets security headers, and `404.html` is picked up automatically for missing pages. Pretty URLs (`/movies` → `movies.html`) work out of the box.
+
+## 🎬 Content Management
+
+All catalog content lives in three JSON files — no database needed to change what the site shows:
+
+```jsonc
+{
+  "title": "Example Movie",
+  "img": "assets/posters/example.webp",
+  "year": 2024,
+  "genre": "Sci-Fi, Thriller",
+  "rating": 8.2,
+  "description": "A short synopsis of the title.",
+  "review": "Your editorial review. Supports paragraphs.",
+  "trailer": "https://www.youtube.com/embed/...",
+  "duration": "2h 15m",
+  "status": "Released",
+  "tags": ["space", "ai"],
+  "studio": "Studio Name",
+  "trending": true,
+  "links": {
+    "Watch1": "https://...",
+    "Watch2": "https://...",
+    "download1": "https://...",
+    "download2": "https://...",
+    "download3": "https://..."
+  }
+}
+```
+
+- `movies.json` / `series.json` / `anime.json` are flat arrays of these objects
+- Anime entries may include a `mal_id` (MyAnimeList ID)
+- `trending: true` pins the title to the home page's Trending section
+- `review` entries also appear under "Latest Reviews" on the home page
+- Poster paths can be local (`assets/...`) or full URLs
+
+## 💬 Comments Backend
+
+Comments are stored in Supabase and written directly from the browser using the public anon key (visible in `assets/js/preview.js` — that is by design; the anon key is public).
+
+**Required setup** — before relying on comments, configure Row Level Security in your Supabase project:
+
+- Allow **anonymous `select`** on the `comments` table (needed to display comments)
+- Allow **anonymous `insert`** on the `comments` table (needed to post comments)
+- Deny **everything else** — updates, deletes, and reads of any private columns
+- Consider rate limiting (the in-browser 5-minute throttle is easily bypassed)
+
+The site no longer collects or stores commenter IP addresses.
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository
+2. Create a branch for your change
+3. Keep the zero-build philosophy — plain HTML/JS/CSS only
+4. Open a pull request with a clear description
+
+Ideas: new catalog entries, UI polish, accessibility improvements, or bug fixes.
+
+## 📜 License
+
+No license has been chosen yet — all rights are reserved by default. If you intend to make this truly open source, consider adding an `LICENSE` file (e.g., MIT).
+
+## ⚖️ Disclaimer
+
+DeBrose does **not** host, upload, or stream any video content. Every watch/download link points to a third-party website that DeBrose does not own or control, and links are provided as-is. If you believe any content listed here infringes your rights, please use the [Contact Us / DMCA](contactUs.html) page and it will be handled promptly.
+
+---
+
+<p align="center">Made with 🎬 and ☕ — <a href="https://github.com/8hundr3d-ctrl/debrose">github.com/8hundr3d-ctrl/debrose</a></p>
