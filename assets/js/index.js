@@ -4,8 +4,6 @@ let selectedGenres = new Set();
 let selectedYear = "";
 let selectedType = "all"; // all | movie | series | anime
 const spinner = document.getElementById("loadingSpinner");
-let currentPage = 1;
-const itemsPerPage = 6; // Adjust based on your layout
 
 // Load data from JSON files
 Promise.all([
@@ -88,7 +86,6 @@ function renderGenreAndYearFilters() {
           .forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         selectedType = btn.getAttribute("data-type");
-        currentPage = 1;
         filterAndRender();
       });
     });
@@ -104,7 +101,6 @@ function toggleGenre(genre, btn) {
     selectedGenres.add(genre);
     btn.classList.add("active");
   }
-  currentPage = 1; // Reset to first page when changing filters
   filterAndRender();
 }
 
@@ -136,8 +132,6 @@ function filterAndRender() {
     filtered.filter((i) => i.type === "anime"),
     "btn-warning"
   );
-
-  renderPagination(filtered);
 }
 // Render content cards
 function renderContent(containerId, list, buttonClass) {
@@ -177,75 +171,18 @@ function renderContent(containerId, list, buttonClass) {
             <p class="card-text text-warning">${ratingText}</p>
             <div class="d-flex flex-wrap gap-2">
               <a href="${previewUrl}" class="btn btn-sm ${buttonClass} rounded-pill">Preview</a>
-              <button class="btn btn-sm btn-outline-dark rounded-pill" onclick="addToWatchlist('${encodedTitle}', '${
+              <button class="btn btn-sm btn-outline-dark rounded-pill" onclick="addToWatchlist('${encodedTitle.replace(/'/g, "&#39;")}', '${
       item.type
     }')">⭐ Watchlist</button>
               <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="shareItem('${
-                item.title
-              }', '${previewUrl}')">🔗 Share</button>
+                encodedTitle.replace(/'/g, "&#39;")
+              }', '${previewUrl.replace(/'/g, "&#39;")}')">🔗 Share</button>
             </div>
           </div>
         </div>
       </div>
     `;
   });
-}
-
-// Render pagination controls
-function renderPagination(filteredItems) {
-  const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
-  const paginationContainers = document.querySelectorAll(
-    ".pagination-container"
-  );
-
-  if (totalPages <= 1) {
-    paginationContainers.forEach((container) => (container.innerHTML = ""));
-    return;
-  }
-
-  const paginationHTML = `
-    <nav aria-label="Page navigation">
-      <ul class="pagination justify-content-center flex-wrap">
-        <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
-          <button class="page-link rounded-pill mx-1" onclick="changePage(${
-            currentPage - 1
-          })" ${currentPage === 1 ? "disabled" : ""}>
-            &laquo; Prev
-          </button>
-        </li>
-        ${Array.from(
-          { length: totalPages },
-          (_, i) => `
-          <li class="page-item ${i + 1 === currentPage ? "active" : ""}">
-            <button class="page-link rounded-pill mx-1" onclick="changePage(${
-              i + 1
-            })">
-              ${i + 1}
-            </button>
-          </li>
-        `
-        ).join("")}
-        <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
-          <button class="page-link rounded-pill mx-1" onclick="changePage(${
-            currentPage + 1
-          })" ${currentPage === totalPages ? "disabled" : ""}>
-            Next &raquo;
-          </button>
-        </li>
-      </ul>
-    </nav>
-  `;
-
-  paginationContainers.forEach((container) => {
-    container.innerHTML = paginationHTML;
-  });
-}
-
-// Change page function
-function changePage(page) {
-  currentPage = page;
-  filterAndRender();
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // Render trending items with rounded-pill buttons
@@ -312,7 +249,6 @@ function clearFilters() {
   selectedGenres.clear();
   selectedYear = "";
   selectedType = "all";
-  currentPage = 1;
   document.getElementById("yearFilter").value = "";
   document
     .querySelectorAll("#genreCheckboxes button")
@@ -333,19 +269,23 @@ function clearFilters() {
 function addToWatchlist(title, type) {
   const watchlist = JSON.parse(localStorage.getItem("watchlist") || "[]");
 
-  const exists = watchlist.find((item) => item.title === title);
+  // Store the raw (decoded) title, same format as the other pages
+  const decodedTitle = decodeURIComponent(title);
+
+  const exists = watchlist.find((item) => item.title === decodedTitle);
   if (exists) {
     alert("Already in your watchlist! ⭐");
     return;
   }
 
-  watchlist.push({ title, type });
+  watchlist.push({ title: decodedTitle, type });
   localStorage.setItem("watchlist", JSON.stringify(watchlist));
-  alert(`⭐ "${decodeURIComponent(title)}" added to your Watchlist!`);
+  alert(`⭐ "${decodedTitle}" added to your Watchlist!`);
 }
 
 // Share item
 function shareItem(title, url) {
+  title = decodeURIComponent(title);
   const fullUrl = `${window.location.origin}/${url}`;
 
   if (navigator.share) {
@@ -434,7 +374,6 @@ function smartSearch(inputText) {
   selectedGenres.clear();
   selectedYear = "";
   selectedType = "all";
-  currentPage = 1;
 
   if (input.includes("movie")) selectedType = "movie";
   if (input.includes("series")) selectedType = "series";
@@ -465,7 +404,6 @@ function smartSearch(inputText) {
   document.getElementById("liveSearchResults").style.display = "none";
 }
 
-// Initialize event listeners
 // Initialize event listeners
 function initEventListeners() {
   const searchInput = document.getElementById("indexSearchInput");
@@ -502,20 +440,10 @@ function initEventListeners() {
   // Add this new event listener for year filter
   if (yearFilter) {
     yearFilter.addEventListener("change", () => {
-      currentPage = 1; // Reset to first page when changing year
       filterAndRender();
     });
   }
 }
-
-// Add this at the end of your preview.js file
-window.copyCurrentLink = function () {
-  navigator.clipboard
-    .writeText(window.location.href)
-    .then(() => showToast('<i class="fas fa-link"></i> Link copied!'))
-    .catch(() => showToast("❌ Failed to copy link."));
-};
-
 
 // Initialize the application
 document.addEventListener("DOMContentLoaded", function () {

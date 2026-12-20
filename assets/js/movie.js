@@ -51,10 +51,10 @@ function renderMovies(movies) {
           </div>
           <div class="d-flex flex-wrap gap-2 mt-2">
             <a href="preview.html?title=${encodedTitle}" class="btn btn-sm btn-primary rounded-pill">Preview</a>
-            <button class="btn btn-sm btn-outline-dark rounded-pill" onclick="addToWatchlist('${encodedTitle}', 'movie')">⭐ Watchlist</button>
+            <button class="btn btn-sm btn-outline-dark rounded-pill" onclick="addToWatchlist('${encodedTitle.replace(/'/g, "&#39;")}', 'movie')">⭐ Watchlist</button>
             <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="shareItem('${
-              movie.title
-            }', 'preview.html?title=${encodedTitle}')">🔗 Share</button>
+              encodedTitle.replace(/'/g, "&#39;")
+            }', 'preview.html?title=${encodedTitle.replace(/'/g, "&#39;")}')">🔗 Share</button>
           </div>
         </div>
       </div>
@@ -266,6 +266,7 @@ function addToWatchlist(title, type) {
 }
 
 function shareItem(title, url) {
+  title = decodeURIComponent(title);
   const fullUrl = `${window.location.origin}/${url}`;
   if (navigator.share) {
     navigator.share({ title, url: fullUrl });

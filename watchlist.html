@@ -9,8 +9,8 @@
   
   <link rel="icon" href="assets/favicon.ico" />
   <link rel="stylesheet" href="assets/style.css" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous" />
 </head>
 
 <body class="bg-dark text-white" style="font-family: 'Dragon', sans-serif;">
@@ -18,7 +18,7 @@
   <nav class="navbar navbar-dark bg-black p-2 sticky top mb-3">
     <div class="container-fluid position-relative justify-content-center">
       <!-- Clickable Centered Title -->
-      <a href="index" class="navbar-brand position-absolute start-50 translate-middle-x text-white fs-3" style="font-family: 'BtTelecom', sans-serif;">
+      <a href="index.html" class="navbar-brand position-absolute start-50 translate-middle-x text-white fs-3" style="font-family: 'BtTelecom', sans-serif;">
         <i class="fas fa-star me-2"></i> DeBrose Watchlist
       </a>
 
@@ -31,11 +31,11 @@
     <!-- Dropdown Menu -->
     <div class="collapse navbar-collapse bg-black" id="mainNavbar">
       <ul class="navbar-nav text-start ps-3 pb-3" style="font-family: 'BtTelecom', sans-serif;">
-        <li class="nav-item"><a class="nav-link" href="index"><i class="fas fa-home me-1"></i> Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="movies"><i class="fas fa-film me-1"></i> Movies</a></li>
-        <li class="nav-item"><a class="nav-link" href="series"><i class="fas fa-tv me-1"></i> Series</a></li>
-        <li class="nav-item"><a class="nav-link" href="anime"><i class="fas fa-dragon me-1"></i> Anime</a></li>
-        <li class="nav-item"><a class="nav-link active" href="watchlist"><i class="fas fa-star me-1"></i> My Watchlist</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="movies.html"><i class="fas fa-film me-1"></i> Movies</a></li>
+        <li class="nav-item"><a class="nav-link" href="series.html"><i class="fas fa-tv me-1"></i> Series</a></li>
+        <li class="nav-item"><a class="nav-link" href="anime.html"><i class="fas fa-dragon me-1"></i> Anime</a></li>
+        <li class="nav-item"><a class="nav-link active" href="watchlist.html"><i class="fas fa-star me-1"></i> My Watchlist</a></li>
       </ul>
     </div>
   </nav>
@@ -56,17 +56,17 @@
     <div id="emptyMessage" class="text-center text-light mt-5" style="display: none;">
       <p class="fs-5"><i class="fas fa-face-sad-tear me-1"></i> Your watchlist is empty.</p>
       <p>Browse movies, series or anime and hit the <i class="fas fa-star text-warning"></i> Watchlist button to save your favorites.</p>
-      <a href="index" class="btn btn-outline-light btn-sm mt-2"><i class="fas fa-compass me-1"></i> Browse Content</a>
+      <a href="index.html" class="btn btn-outline-light btn-sm mt-2"><i class="fas fa-compass me-1"></i> Browse Content</a>
     </div>
   </div>
 
  <!-- Footer -->
 <footer class="text-center py-4 bg-black text-white mt-5">
-  <p class="mb-3">© DeBrose 2025. All rights reserved.</p>
+  <p class="mb-3">© DeBrose 2026. All rights reserved.</p>
   <div class="d-flex justify-content-center flex-wrap gap-2">
-    <a href="terms" class="footer-btn">Terms & Conditions</a>
-    <a href="contactUs" class="footer-btn">Contact Us/DMCA</a>
-    <a href="donations" class="footer-btn">Donate ❤</a>
+    <a href="terms.html" class="footer-btn">Terms & Conditions</a>
+    <a href="contactUs.html" class="footer-btn">Contact Us/DMCA</a>
+    <a href="donations.html" class="footer-btn">Donate ❤</a>
   </div>
   
   <!-- TMDB Attribution -->
@@ -96,7 +96,7 @@ function renderWatchlist(watchlist) {
 
   paginated.forEach(item => {
     const type = item.type?.toLowerCase();
-    const displayTitle = decodeURIComponent(item.title);
+    const displayTitle = item.title;
 
     // Choose button color and badge color based on type
     let btnClass = 'btn-primary';
@@ -127,7 +127,7 @@ function renderWatchlist(watchlist) {
             <a href="preview.html?title=${encodeURIComponent(item.title)}" class="btn btn-sm ${btnClass} rounded-pill">
               <i class="fas fa-eye me-1"></i> Preview
             </a>
-            <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="removeFromWatchlist('${item.title.replace(/'/g, "\\'")}')">
+            <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="removeFromWatchlist('${item.title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;")}')">
               <i class="fas fa-trash me-1"></i> Remove
             </button>
           </div>
@@ -165,10 +165,15 @@ function renderWatchlist(watchlist) {
       location.reload();
     }
 
+    // Titles may be stored raw or percent-encoded depending on which page
+    // saved them. Decode safely so legacy entries can't crash the page.
+    const safeDecode = (t) => {
+      try { return decodeURIComponent(t); } catch (e) { return t; }
+    };
     const watchlist = JSON.parse(localStorage.getItem("watchlist") || "[]").map(item => {
       return {
         ...item,
-        title: decodeURIComponent(item.title)
+        title: safeDecode(item.title)
       };
     });
 
@@ -183,7 +188,7 @@ function renderWatchlist(watchlist) {
 
 
   <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
 </body>
 
 </html>
