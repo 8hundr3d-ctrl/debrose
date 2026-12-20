@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎬 DeBrose 23</title>
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Primary Meta Tags --> 
+<meta name="description" content="Discover the latest movies, trending series, and popular anime - all free on DeBrose. Your ultimate entertainment and Review hub.">
+<meta name="keywords" content="stream movies, watch series, download anime, free entertainment, movie reviews, film ratings, latest films, HD movies, Download movie, DeBrose">
+<meta name="author" content="DeBrose">
+<meta name="theme-color" content="#000000">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://debrose.netlify.app/">
+<meta property="og:title" content="DeBrose 23 - Instant Access to Movies Anime & Series">
+<meta property="og:description" content="Your next favorite movie is just a click away! get links to Stream or download the latest movies, TV series, and anime in HD quality.">
+<meta property="og:image" content="https://i.postimg.cc/bvk5WkPY/Debrose.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://debrose.netlify.app/">
+<meta name="twitter:title" content="DeBrose 23 - Movies, Series & Anime ALL in One Place">
+<meta name="twitter:description" content="Not sure what to watch? Get film breakdowns to decide your next movie night pick. Links to download and watch just a click away on DeBrose">
+<meta name="twitter:image" content="https://i.postimg.cc/bvk5WkPY/Debrose.webp">
+
+  <!-- Favicon & CSS -->
+  <link rel="stylesheet" href="assets/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="bg-black text-white" style="font-family: 'Dragon', sans-serif;">
+
+ <!-- Navbar -->
+<nav class="navbar navbar-white bg-white p-2 sticky-top shadow">
+  <div class="container-fluid position-relative justify-content-center">
+    <!-- Clickable centered brand/title -->
+    <a href="index" class="navbar-brand position-absolute start-50 translate-middle-x text-black fs-3" style="font-family: 'BtTelecom', sans-serif !important;">
+      <i class="fas fa-film me-2"></i> DeBrose 23
+    </a>
+
+    <!-- Right-side toggle icon -->
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+
+  <!-- Dropdown Menu -->
+  <div class="collapse navbar-collapse bg-white" id="mainNavbar">
+    <ul class="navbar-nav text-white ps-3 pb-3" style="font-family: 'BtTelecom', sans-serif;">
+      <li class="nav-item"><a class="nav-link active" href="index"><i class="fas fa-home me-2"></i>Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="movies"><i class="fas fa-film me-2"></i>Movies</a></li>
+      <li class="nav-item"><a class="nav-link" href="series"><i class="fas fa-tv me-2"></i>Series</a></li>
+      <li class="nav-item"><a class="nav-link" href="anime"><i class="fas fa-dragon me-2"></i>Anime</a></li>
+      <li class="nav-item"><a class="nav-link" href="watchlist"><i class="fas fa-bookmark me-2"></i>My Watchlist</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <div class="container mt-4">
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="text-center my-5">
+      <div class="spinner-border text-light spinner-sm" role="status"></div>
+      <p class="mt-2">Loading content...</p>
+    </div>
+  
+<!-- Search Section -->
+<div class="position-relative mb-4 mt-3" style="z-index: 1000;"> <!-- Added mt-3 here -->
+  <div class="input-group">
+    <span class="input-group-text bg-dark border-success text-white">
+      <i class="fas fa-search"></i>
+    </span>
+    <input 
+      type="text"
+      id="indexSearchInput"
+      class="form-control bg-dark text-white border-start-0 border-secondary"
+      placeholder="Search for movies, series, anime..."
+      autocomplete="on"
+      aria-label="Search"
+      style="border-left: none !important;"
+    >
+  </div>
+  <div id="liveSearchResults" class="list-group position-absolute w-100 mt-1 bg-dark border border-secondary shadow-lg" style="display: none;"></div>
+</div>
+
+   <!-- Category Navigation -->
+<h4 class="mb-3" style="font-family: 'BtTelecom', sans-serif;"><i class="fas fa-folder-open me-2"></i>Browse by Category</h4>
+<div class="row text-center mb-5">
+  <div class="col-md-4 mb-3">
+    <a href="movies" class="btn btn-lg btn-primary rounded-pill w-100 py-2"><i class="fas fa-film me-2"></i>Movies</a>
+  </div>
+  <div class="col-md-4 mb-3">
+    <a href="series" class="btn btn-lg btn-success rounded-pill w-100 py-2"><i class="fas fa-tv me-2"></i>Series</a>
+  </div>
+  <div class="col-md-4 mb-3">
+    <a href="anime" class="btn btn-lg btn-warning rounded-pill w-100 py-2"><i class="fas fa-dragon me-2"></i>Anime</a>
+  </div>
+</div>
+
+    <!-- Trending Now -->
+<div id="trendingTextLinks" class="mb-4">
+  <h5 class="mb-2" style="font-family: 'BtTelecom', sans-serif;">
+    <i class="fas fa-fire me-2"></i> Trending Now
+  </h5>
+  <div id="trendingList" class="d-flex flex-wrap gap-2"></div>
+</div>
+
+<!-- Tabs -->
+<div id="typeTabs" class="mb-4">
+  <button class="btn btn-sm btn-outline-light active" data-type="all"><i class="fas fa-globe me-1"></i>All</button>
+  <button class="btn btn-sm btn-outline-light" data-type="movie"><i class="fas fa-film me-1"></i>Movies</button>
+  <button class="btn btn-sm btn-outline-light" data-type="series"><i class="fas fa-tv me-1"></i>Series</button>
+  <button class="btn btn-sm btn-outline-light" data-type="anime"><i class="fas fa-dragon me-1"></i>Anime</button>
+</div>
+
+<!-- Filters-->
+<div id="genreFilters" class="mb-4">
+  <h5 class="mb-2" style="font-family: 'BtTelecom', sans-serif;">
+    <i class="fas fa-filter me-2"></i> Filter by Genre
+  </h5>
+  <div id="genreCheckboxes" class="d-flex flex-wrap gap-2 mb-3"></div>
+
+  <h5 class="mb-2" style="font-family: 'BtTelecom', sans-serif;">
+    <i class="fas fa-calendar-alt me-2"></i> Filter by Year
+  </h5>
+  <select id="yearFilter" class="form-select form-select-sm bg-dark text-white border-secondary mb-3">
+    <option value="">All Years</option>
+  </select>
+
+  <button class="btn btn-sm btn-outline-light" id="clearFiltersBtn">
+    <i class="fas fa-times-circle me-1"></i> Clear Filters
+  </button>
+</div>
+
+    <!-- Latest Content Sections -->
+    <h4 class="mb-3" style="font-family: 'BtTelecom', sans-serif;"><i class="fas fa-fire me-2"></i> Latest Movie Uploads</h4>
+    <div class="row" id="movie-cards"></div>
+    <div class="text-center mb-5">
+      <a href="movies" class="btn btn-outline-light btn-sm"><i class="fas fa-folder-open me-1"></i>View All Movies</a>
+    </div>
+
+    <h4 class="mb-3 mt-5" style="font-family: 'BtTelecom', sans-serif;"><i class="fas fa-tv me-2"></i> Latest Series Uploads</h4>
+    <div class="row" id="series-cards"></div>
+    <div class="text-center mb-5">
+      <a href="series" class="btn btn-outline-light btn-sm"><i class="fas fa-folder-open me-1"></i>View All Series</a>
+    </div>
+
+    <h4 class="mb-3 mt-5" style="font-family: 'BtTelecom', sans-serif;"><i class="fas fa-dragon me-2"></i> Latest Anime Uploads</h4>
+    <div class="row" id="anime-cards"></div>
+    <div class="text-center mb-5">
+      <a href="anime" class="btn btn-outline-light btn-sm"><i class="fas fa-folder-open me-1"></i>View All Anime</a>
+    </div>
+
+   <!-- Reviews -->
+<div class="container mt-5">
+  <h4 style="font-family: 'BtTelecom', sans-serif;"><i class="fas fa-pen me-2"></i>Latest Reviews</h4>
+  <div id="review-cards" class="row"></div>
+</div>
+
+    <!-- Back to Top -->
+    <div class="text-center mt-4">
+      <button id="backToTopBtn" class="btn btn-outline-light rounded-pill btn-sm" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">Back to Top</button>
+    </div>
+
+ <!-- Footer -->
+<footer class="text-center py-4 bg-black text-white mt-5">
+  <p class="mb-3">© DeBrose 2025. All rights reserved.</p>
+  <div class="d-flex justify-content-center flex-wrap gap-2">
+    <a href="terms" class="footer-btn">Terms & Conditions</a>
+    <a href="contactUs" class="footer-btn">Contact Us/DMCA</a>
+    <a href="donations" class="footer-btn">Donate ❤</a>
+  </div>
+  
+  <!-- TMDB Attribution -->
+  <div class="mt-3 d-flex justify-content-center align-items-center gap-2">
+    <small class="text-muted">Powered by</small>
+    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">
+      <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" 
+           alt="TMDB Logo"  loading="lazy"
+           style="height: 20px; width: auto;">
+    </a>
+  </div>
+</footer>
+
+<!-- JavaScript -->
+  <script src="assets/js/index.js"></script>
+<!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

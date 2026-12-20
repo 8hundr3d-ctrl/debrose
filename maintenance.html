@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔧 DeBrose - Maintenance Mode</title>
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --text-light: #f8f9fa;
+      --accent: #28a745;
+      --card-bg: #1e1e1e;
+    }
+    
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'Dragon', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    
+    .maintenance-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 2rem;
+      max-width: 600px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      border: 1px solid var(--accent);
+    }
+    
+    h1 {
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    
+    .spinner {
+      width: 3rem;
+      height: 3rem;
+      border: 5px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: var(--accent);
+      animation: spin 1s ease-in-out infinite;
+      margin: 2rem auto;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .social-links {
+      margin-top: 2rem;
+    }
+    
+    .social-links a {
+      color: var(--text-light);
+      margin: 0 10px;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="maintenance-card">
+    <h1>🚧 Maintenance in Progress</h1>
+    <p>We're upgrading DeBrose to serve you better!</p>
+    <p>Expected downtime: 30 minutes</p>
+    
+    <div class="spinner"></div>
+    
+    <p>We're working hard to bring you an improved experience.</p>
+    <p>Please check back soon!</p>
+    
+    <div class="social-links">
+      <a href="#"><i class="fab fa-telegram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+
+  <!-- Font Awesome for icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>⭐ My Watchlist - DeBrose</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="View your saved watchlist from DeBrose 23.">
+  
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body class="bg-dark text-white" style="font-family: 'Dragon', sans-serif;">
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-black p-2 sticky top mb-3">
+    <div class="container-fluid position-relative justify-content-center">
+      <!-- Clickable Centered Title -->
+      <a href="index" class="navbar-brand position-absolute start-50 translate-middle-x text-white fs-3" style="font-family: 'BtTelecom', sans-serif;">
+        <i class="fas fa-star me-2"></i> DeBrose Watchlist
+      </a>
+
+      <!-- Toggle on the right -->
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <!-- Dropdown Menu -->
+    <div class="collapse navbar-collapse bg-black" id="mainNavbar">
+      <ul class="navbar-nav text-start ps-3 pb-3" style="font-family: 'BtTelecom', sans-serif;">
+        <li class="nav-item"><a class="nav-link" href="index"><i class="fas fa-home me-1"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="movies"><i class="fas fa-film me-1"></i> Movies</a></li>
+        <li class="nav-item"><a class="nav-link" href="series"><i class="fas fa-tv me-1"></i> Series</a></li>
+        <li class="nav-item"><a class="nav-link" href="anime"><i class="fas fa-dragon me-1"></i> Anime</a></li>
+        <li class="nav-item"><a class="nav-link active" href="watchlist"><i class="fas fa-star me-1"></i> My Watchlist</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <!-- Page Title -->
+    <h4 class="mb-4" style="font-family: 'BtTelecom', sans-serif;"><i class="fas fa-star me-2"></i> My Watchlist</h4>
+
+    <!-- Watchlist Cards -->
+    <div id="watchlistContainer" class="row gy-4"></div>
+
+    <!-- Pagination -->
+    <nav aria-label="Watchlist pagination">
+      <ul class="pagination justify-content-center mt-4" id="pagination"></ul>
+    </nav>
+
+    <!-- If empty -->
+    <div id="emptyMessage" class="text-center text-light mt-5" style="display: none;">
+      <p class="fs-5"><i class="fas fa-face-sad-tear me-1"></i> Your watchlist is empty.</p>
+      <p>Browse movies, series or anime and hit the <i class="fas fa-star text-warning"></i> Watchlist button to save your favorites.</p>
+      <a href="index" class="btn btn-outline-light btn-sm mt-2"><i class="fas fa-compass me-1"></i> Browse Content</a>
+    </div>
+  </div>
+
+ <!-- Footer -->
+<footer class="text-center py-4 bg-black text-white mt-5">
+  <p class="mb-3">© DeBrose 2025. All rights reserved.</p>
+  <div class="d-flex justify-content-center flex-wrap gap-2">
+    <a href="terms" class="footer-btn">Terms & Conditions</a>
+    <a href="contactUs" class="footer-btn">Contact Us/DMCA</a>
+    <a href="donations" class="footer-btn">Donate ❤</a>
+  </div>
+  
+  <!-- TMDB Attribution -->
+  <div class="mt-3 d-flex justify-content-center align-items-center gap-2">
+    <small class="text-muted">Powered by</small>
+    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">
+      <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" 
+           alt="TMDB Logo" 
+           style="height: 20px; width: auto;">
+    </a>
+  </div>
+</footer>
+
+  <!-- Script -->
+  <script>
+    let currentPage = 1;
+    const itemsPerPage = 12;
+    const container = document.getElementById("watchlistContainer");
+    const emptyMsg = document.getElementById("emptyMessage");
+    
+    //render Watch list
+function renderWatchlist(watchlist) {
+  container.innerHTML = "";
+
+  const start = (currentPage - 1) * itemsPerPage;
+  const paginated = watchlist.slice(start, start + itemsPerPage);
+
+  paginated.forEach(item => {
+    const type = item.type?.toLowerCase();
+    const displayTitle = decodeURIComponent(item.title);
+
+    // Choose button color and badge color based on type
+    let btnClass = 'btn-primary';
+    let badgeClass = 'bg-primary';
+    if (type === 'series') {
+      btnClass = 'btn-success';
+      badgeClass = 'bg-success';
+    } else if (type === 'anime') {
+      btnClass = 'btn-warning text-dark';
+      badgeClass = 'bg-warning text-dark';
+    }
+
+    const card = document.createElement("div");
+    card.className = "col-sm-6 col-md-4 col-lg-3";
+
+    card.innerHTML = `
+      <div class="card h-100 bg-black border border-secondary text-white">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <div>
+            <h5 class="card-title"><i class="fas fa-video me-1 text-warning"></i> ${displayTitle}</h5>
+            <p class="card-text text-muted small">
+              <span class="badge ${badgeClass}">${type.charAt(0).toUpperCase() + type.slice(1)}</span>
+              ${item.genre ? ` | ${item.genre}` : ""}
+              ${item.year ? ` | ${item.year}` : ""}
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <a href="preview.html?title=${encodeURIComponent(item.title)}" class="btn btn-sm ${btnClass} rounded-pill">
+              <i class="fas fa-eye me-1"></i> Preview
+            </a>
+            <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="removeFromWatchlist('${item.title.replace(/'/g, "\\'")}')">
+              <i class="fas fa-trash me-1"></i> Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+    function renderPagination(totalItems) {
+      const totalPages = Math.ceil(totalItems / itemsPerPage);
+      const pagination = document.getElementById("pagination");
+      pagination.innerHTML = "";
+
+      for (let i = 1; i <= totalPages; i++) {
+        pagination.innerHTML += `
+          <li class="page-item ${i === currentPage ? 'active' : ''}">
+            <a class="page-link bg-dark text-white border-secondary" href="#" onclick="goToPage(${i})">${i}</a>
+          </li>
+        `;
+      }
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      renderWatchlist(watchlist);
+      renderPagination(watchlist.length);
+    }
+
+    function removeFromWatchlist(title) {
+      const updated = watchlist.filter(item => item.title !== title);
+      localStorage.setItem("watchlist", JSON.stringify(updated));
+      location.reload();
+    }
+
+    const watchlist = JSON.parse(localStorage.getItem("watchlist") || "[]").map(item => {
+      return {
+        ...item,
+        title: decodeURIComponent(item.title)
+      };
+    });
+
+    if (!watchlist.length) {
+      emptyMsg.style.display = "block";
+    } else {
+      renderWatchlist(watchlist);
+      renderPagination(watchlist.length);
+    }
+  </script>
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donate - DeBrose</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Support DeBrose and help us stay online.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-black text-white" style="font-family: 'Dragon', sans-serif;">
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-dark bg-black p-2 sticky-top shadow">
+    <div class="container-fluid position-relative justify-content-center">
+      <a href="index" class="navbar-brand position-absolute start-50 translate-middle-x text-white" style="font-family: 'BtTelecom', sans-serif; font-size: clamp(1.2rem, 4vw, 1.75rem);">
+        <i class="fas fa-film me-2"></i> DeBrose
+      </a>
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse bg-black" id="mainNavbar">
+      <ul class="navbar-nav text-start ps-3 pb-3" style="font-family: 'BtTelecom', sans-serif;">
+        <li class="nav-item"><a class="nav-link" href="index"><i class="fas fa-home me-2"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="movies"><i class="fas fa-film me-2"></i>Movies</a></li>
+        <li class="nav-item"><a class="nav-link" href="series"><i class="fas fa-tv me-2"></i>Series</a></li>
+        <li class="nav-item"><a class="nav-link" href="anime"><i class="fas fa-video me-2"></i>Anime</a></li>
+        <li class="nav-item"><a class="nav-link" href="watchlist"><i class="fas fa-star me-2"></i>My Watchlist</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-lg-8 mx-auto text-center">
+        <h1 class="mb-4"><i class="fas fa-heart me-2 text-danger"></i>Support DeBrose</h1>
+        <p class="lead text-light">
+          DeBrose is a passion project — built to provide you with free access to trailers, previews, and curated links for movies, anime, and series.
+          Every donation helps cover hosting costs, improve the platform, and keep it fast, active and secure.
+          <br><br>
+          If you enjoy the experience and want to help keep DeBrose alive, your support is truly appreciated. 💖
+        </p>
+      </div>
+    </div>
+
+    <!-- Crypto Donation Section -->
+    <div class="row mt-5">
+      <div class="col-lg-8 mx-auto">
+        <div class="card bg-dark border-secondary p-4 shadow">
+
+          <h4 class="text-info mb-4"><i class="fa-brands fa-bitcoin me-2"></i>Donate with Crypto</h4>
+
+          <!-- Address Box Template -->
+          <div class="mb-4">
+            <p class="mb-1 text-light"><strong>Bitcoin (BTC)</strong></p>
+            <div class="input-group">
+              <input type="text" class="form-control bg-black text-light border-secondary" id="btc" value="bc1qwz8qlmhda7unhc0v60awp29rwwrnu95yxj34ys" readonly>
+              <button class="btn btn-outline-light" onclick="copyToClipboard('btc')"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <p class="mb-1 text-light"><strong>Bitcoin Cash (BCH)</strong></p>
+            <div class="input-group">
+              <input type="text" class="form-control bg-black text-light border-secondary" id="eth" value="qr78e4h94ux0nz0daxexk32l9azr03mk4gllfv4muy" readonly>
+              <button class="btn btn-outline-light" onclick="copyToClipboard('eth')"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <p class="mb-1 text-light"><strong>🔥 Tether USDT (TRC20)</strong></p>
+            <div class="input-group">
+              <input type="text" class="form-control bg-black text-light border-secondary" id="usdt" value="TDaV4Qc91pG3uwTUR1YAa7LGwgFBL6uhmH" readonly>
+              <button class="btn btn-outline-light" onclick="copyToClipboard('usdt')"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <p class="mb-1 text-light"><strong>🔥 Dogecoin (DOGE)</strong></p>
+            <div class="input-group">
+              <input type="text" class="form-control bg-black text-light border-secondary" id="bnb" value="DBEZkXiuS23zueQKXKv2jpQhLS3XUzo4cZ" readonly>
+              <button class="btn btn-outline-light" onclick="copyToClipboard('bnb')"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <p class="mb-1 text-light"><strong>🔥 Solana (SOL)</strong></p>
+            <div class="input-group">
+              <input type="text" class="form-control bg-black text-light border-secondary" id="sol" value="C89CL5oy2HYattv72zehgpHTKnz3qg5fhWXBDszv3iwz" readonly>
+              <button class="btn btn-outline-light" onclick="copyToClipboard('sol')"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <a href="index" class="btn btn-outline-light rounded-pill">
+              <i class="fas fa-home me-2"></i>Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<footer class="text-center py-4 bg-black text-white mt-5">
+  <p class="mb-3">© DeBrose 2025. All rights reserved.</p>
+  <div class="d-flex justify-content-center flex-wrap gap-2">
+    <a href="terms" class="footer-btn">Terms & Conditions</a>
+    <a href="contactUs" class="footer-btn">Contact Us/DMCA</a>
+    <a href="donations" class="footer-btn">Donate ❤</a>
+  </div>
+</footer>
+
+  <!-- Bootstrap Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Copy Script -->
+  <script>
+    function copyToClipboard(id) {
+      const input = document.getElementById(id);
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value)
+        .then(() => alert("Copied: " + input.value))
+        .catch(err => alert("Copy failed!"));
+    }
+  </script>
+</body>
+</html>

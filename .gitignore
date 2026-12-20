@@ -1,0 +1,13 @@
+# Admin area - contains hardcoded credentials, keep out of the public repo
+ADMIN/
+
+# Local backup archives
+DEBROSE.zip
+*.zip
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

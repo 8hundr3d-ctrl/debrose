@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Preview - DeBrose</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Looking for where to watch or download your movies?, Browse HD movies, anime, and series on DeBrose.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Preview - DeBrose">
+  <meta property="og:description" content="Looking for where to watch or download your movies?, Browse HD movies, anime, and series on DeBrose. JUST ONE CLICK AWAY">
+  <meta property="og:image" content="https://i.postimg.cc/bvk5WkPY/Debrose.webp">
+  <meta property="og:url" content="https://debrose.netlify.app/preview.html">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preview - DeBrose">
+  <meta name="twitter:description" content="Looking for where to watch or download your movies?, Browse HD movies, anime, and series on DeBrose. JUST ONE CLICK AWAY">
+  <meta name="twitter:image" content="https://i.postimg.cc/bvk5WkPY/Debrose.webp">
+
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-black text-white" style="font-family: 'Dragon', sans-serif;">
+
+  <!-- 📌 Sticky Navbar -->
+<nav class="navbar navbar-dark bg-black p-2 mb-3 sticky-top shadow">
+  <div class="container-fluid position-relative justify-content-center">
+   <a href="index.html"
+    class="navbar-brand position-absolute start-50 translate-middle-x text-white"
+     style="font-family: 'BtTelecom', sans-serif; font-size: clamp(1.2rem, 4vw, 1.75rem);">
+      <i class="fas fa-film me-2"></i> DeBrose Preview
+      </a>
+  
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+  <div class="collapse navbar-collapse bg-black" id="mainNavbar">
+    <ul class="navbar-nav text-start ps-3 pb-3" style="font-family: 'BtTelecom', sans-serif;">
+      <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="movies.html"><i class="fas fa-film me-2"></i>Movies</a></li>
+      <li class="nav-item"><a class="nav-link" href="series.html"><i class="fas fa-tv me-2"></i>Series</a></li>
+      <li class="nav-item"><a class="nav-link" href="anime.html"><i class="fas fa-video me-2"></i>Anime</a></li>
+      <li class="nav-item"><a class="nav-link active" href="watchlist.html"><i class="fas fa-star me-2"></i>My Watchlist</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <div class="container mt-4">
+    <!-- Spinner -->
+    <div id="loadingSpinner" class="text-center my-5">
+      <div class="spinner-border text-light" role="status"></div>
+      <p class="mt-2">Loading preview...</p>
+    </div>
+
+    <!-- Preview Content -->
+    <div id="preview-content" class="d-none">
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <img id="preview-poster" src="" class="img-fluid rounded shadow-sm" alt="Poster" loading="lazy">
+        </div>
+        <div class="col-md-8">
+          <h2 id="preview-title" class="text-light fw-bold mb-3"></h2>
+          <!-- Updated Pill Info -->
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-info text-dark rounded-pill" id="preview-year"></span>
+            <span class="badge bg-warning text-dark rounded-pill" id="preview-rating"></span>
+            <span class="badge bg-primary rounded-pill" id="preview-genre"></span>
+            <span class="badge bg-secondary rounded-pill d-none" id="preview-runtime"></span>
+            <span class="badge bg-secondary rounded-pill d-none" id="preview-seasons"></span>
+            <span class="badge bg-secondary rounded-pill d-none" id="preview-status"></span>
+          </div>
+          <p id="preview-description" class="lead text-light"></p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <!-- Review -->
+        <div class="col-md-8">
+          <div class="card bg-dark border-info">
+            <div class="card-body">
+              <h4 class="text-info mb-3"><i class="fas fa-star me-2"></i>Review</h4>
+              <p id="preview-review" class="card-text"></p>
+            </div>
+          </div>
+        </div>
+        <!-- Details -->
+        <div class="col-md-4">
+          <div class="card bg-dark border-secondary">
+            <div class="card-body">
+              <h4 class="text-light mb-3"><i class="fas fa-info-circle me-2"></i>Details</h4>
+              <div id="preview-details"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Watch Links -->
+      <div class="card bg-dark border-secondary my-4">
+        <div class="card-body">
+          <h4 class="text-info mb-3"><i class="fas fa-play-circle me-2"></i>Where to Watch</h4>
+          <div id="preview-links" class="d-flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Trailer -->
+      <div id="trailerCard" class="card bg-dark border-secondary mb-4 d-none">
+        <div class="card-body">
+          <h4 class="text-info mb-3"><i class="fas fa-video me-2"></i>Trailer</h4>
+          <div class="ratio ratio-16x9">
+            <iframe id="trailerEmbed" src="" title="Trailer" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comments -->
+      <div id="commentsSection" class="card bg-dark border-secondary mt-5 d-none">
+        <div class="card-body">
+          <h4 class="text-info mb-3"><i class="fas fa-comments me-2"></i>User Comments</h4>
+          <div id="commentsList" class="mb-3"></div>
+          <form id="commentForm">
+            <textarea id="commentText" class="form-control bg-dark text-light border-secondary mb-3" rows="3" placeholder="Add your comment..."></textarea>
+            <button type="submit" class="btn btn-outline-light rounded-pill"><i class="fas fa-paper-plane me-1"></i>Post Comment</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="index.html" class="btn btn-outline-light rounded-pill"><i class="fas fa-home me-1"></i> Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+ <!-- Footer -->
+<footer class="text-center py-4 bg-black text-white mt-5">
+  <p class="mb-3">© DeBrose 2025. All rights reserved.</p>
+  <div class="d-flex justify-content-center flex-wrap gap-2">
+    <a href="terms.html" class="footer-btn">Terms & Conditions</a>
+    <a href="contactUs.html" class="footer-btn">Contact Us/DMCA</a>
+    <a href="donations.html" class="footer-btn">Donate ❤</a>
+  </div>
+  
+  <!-- TMDB Attribution -->
+  <div class="mt-3 d-flex justify-content-center align-items-center gap-2">
+    <small class="text-muted">Powered by</small>
+    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">
+      <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" 
+           alt="TMDB Logo" 
+           style="height: 20px; width: auto;">
+    </a>
+  </div>
+</footer>
+
+  <!-- Toast Notification -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+    <div id="toast" class="toast align-items-center text-bg-success border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+<!-- Replace your popup modal with this -->
+<div id="externalPopup" class="popup-modal">
+  <div class="popup-content">
+    <p>You are about to be redirected to another website. Continue?</p>
+    <div class="popup-buttons">
+      <button id="confirmRedirect" class="btn">Continue</button>
+      <button id="cancelRedirect" class="btn btn-outline-secondary">Cancel</button>
+    </div>
+  </div>
+</div>
+
+  <script type="module" src="assets/js/preview.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
