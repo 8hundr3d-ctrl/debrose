@@ -37,6 +37,7 @@ The whole site is static: plain HTML, vanilla JavaScript, and local JSON data. T
 - 📄 **Preview pages** — poster, description, rating, review, tags, trailer, and watch/download links for every title
 - 💬 **Comments** — per-title comment threads powered by Supabase
 - ⭐ **Watchlist** — save favorites in your browser (localStorage, no account needed)
+- 📊 **Public analytics** — comment-activity dashboards in `ADMIN/`
 - 📱 **Mobile-first** — responsive layout built on Bootstrap 5
 - 🔒 **Security headers** — CSP and other hardening via `netlify.toml`
 
@@ -70,6 +71,11 @@ The whole site is static: plain HTML, vanilla JavaScript, and local JSON data. T
 
 ```
 debrose/
+├── ADMIN/                  # Public analytics dashboards (comment stats)
+│   ├── analytics.html      # Top commented titles + weekly activity
+│   ├── dashboard.html      # Alternate dashboard view
+│   ├── analytics.js        # Data loading + chart rendering
+│   └── dashboard.js        # Data loading + chart rendering
 ├── index.html              # Home — search, trending, latest uploads, reviews
 ├── movies.html             # Movie catalog (filters + pagination)
 ├── series.html             # Series catalog
@@ -80,7 +86,7 @@ debrose/
 ├── donations.html          # Support page
 ├── terms.html              # Terms & conditions
 ├── maintenance.html        # Maintenance-mode page
-├── 400/403/404/500.html    # HTTP error pages (404.html is used by Netlify)
+├── 400/403/404/500.html    # HTTP error pages (404.html is used by hosting providers)
 ├── netlify.toml            # Netlify config — security headers
 └── assets/
     ├── movies.json         # Movie catalog data
@@ -89,10 +95,9 @@ debrose/
     ├── js/                 # Page scripts (index, movie, series, anime, preview)
     ├── style.css           # Custom styles
     ├── svg/                # Streaming-platform logos
+    ├── screenshots/        # README screenshots
     └── fonts/              # Local webfonts (BTTelecom, Dragon)
 ```
-
-> **Note:** the `ADMIN/` folder (analytics dashboard) is intentionally **not** in this repository. It contains credentials and is kept private.
 
 ## 🚀 Getting Started
 
@@ -174,7 +179,7 @@ Comments are stored in Supabase and written directly from the browser using the 
 - Deny **everything else** — updates, deletes, and reads of any private columns
 - Consider rate limiting (the in-browser 5-minute throttle is easily bypassed)
 
-The site no longer collects or stores commenter IP addresses.
+The site no longer collects or stores commenter IP addresses. The dashboards in `ADMIN/` chart only this public comment data — no login required.
 
 ## 🤝 Contributing
 
